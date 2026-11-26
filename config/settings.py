@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     "accounts",
     "applications",
     "interviews",
+    "dashboard",
 ]
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

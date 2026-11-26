@@ -13,4 +13,8 @@ urlpatterns = [
     # Application and interview endpoints
     path("api/", include("applications.urls")),
     path("api/", include("interviews.urls")),
+
+    # Dashboard endpoint
+    path("api/dashboard/", include("dashboard.urls")),
 ]
+
