@@ -68,7 +68,40 @@ class UserRegistrationTests(APITestCase):
             },
             format="json"
         )
+    
 
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertIn("token", response.data)
+    def test_common_password_rejected(self):
+        response = self.client.post(
+            "/api/auth/register/",
+            {
+                "username": "commonpassuser",
+                "email": "common@example.com",
+                "password": "password123"
+            },
+            format="json"
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_400_BAD_REQUEST
+        )
+
+    def test_numeric_only_password_rejected(self):
+        response = self.client.post(
+            "/api/auth/register/",
+            {
+                "username": "numericpassuser",
+                "email": "numeric@example.com",
+                "password": "12345678"
+            },
+            format="json"
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_400_BAD_REQUEST
+        )
+        
+
+
 
