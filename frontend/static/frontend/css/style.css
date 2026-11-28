@@ -145,3 +145,93 @@ a:hover {
         font-size: 1.8rem;
     }
 }
+
+/* =========================================
+   APPLICATION MANAGEMENT
+========================================= */
+
+#applicationFormCard {
+    border-radius: 14px;
+}
+
+#applicationFormCard .form-control,
+#applicationFormCard .form-select {
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+#applicationFormCard .form-control:focus,
+#applicationFormCard .form-select:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.12);
+}
+
+#applicationFormCard textarea {
+    resize: vertical;
+}
+
+.card {
+    border-radius: 12px;
+}
+
+.table th {
+    white-space: nowrap;
+    font-size: 0.85rem;
+    color: #475569;
+}
+
+.table td {
+    font-size: 0.9rem;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+#applicationsTableBody .badge {
+    font-weight: 600;
+    padding: 7px 10px;
+}
+
+#feedbackMessage {
+    border-radius: 9px;
+}
+
+#applicationsError {
+    border-radius: 9px;
+}
+
+#paginationArea {
+    padding: 14px 18px;
+}
+
+.feature-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08) !important;
+}
+
+.feature-icon {
+    font-size: 2rem;
+}
+
+@media (max-width: 576px) {
+    #applicationFormCard .card-body {
+        padding: 18px !important;
+    }
+
+    #paginationArea {
+        align-items: stretch !important;
+    }
+
+    #paginationArea > div {
+        width: 100%;
+    }
+
+    #paginationArea button {
+        flex: 1;
+    }
+}

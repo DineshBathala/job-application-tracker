@@ -1,0 +1,457 @@
+
+{% extends "frontend/base.html" %}
+{% load static %}
+
+{% block title %}My Applications | Job Tracker{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- Page heading -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Job Applications</h2>
+            <p class="text-muted mb-0">
+                Track, manage, and organize your job search.
+            </p>
+        </div>
+
+        <button
+            class="btn btn-primary"
+            type="button"
+            id="toggleApplicationForm"
+        >
+            + Add Application
+        </button>
+    </div>
+
+    <!-- Feedback messages -->
+    <div
+        id="feedbackMessage"
+        class="alert d-none"
+        role="alert"
+        aria-live="polite"
+    ></div>
+
+    <!-- Application form -->
+    <div class="card shadow-sm border-0 mb-4 d-none" id="applicationFormCard">
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0" id="formHeading">
+                    Add New Application
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    id="closeApplicationForm"
+                    aria-label="Close"
+                ></button>
+            </div>
+
+            <form id="applicationForm">
+                {% csrf_token %}
+
+                <input type="hidden" id="applicationId">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label for="companyName" class="form-label">
+                            Company Name *
+                        </label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="companyName"
+                            required
+                            maxlength="255"
+                            placeholder="e.g. Google"
+                        >
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="jobTitle" class="form-label">
+                            Job Title *
+                        </label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="jobTitle"
+                            required
+                            maxlength="255"
+                            placeholder="e.g. Python Developer"
+                        >
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="jobUrl" class="form-label">
+                            Job Posting URL
+                        </label>
+                        <input
+                            type="url"
+                            class="form-control"
+                            id="jobUrl"
+                            placeholder="https://..."
+                        >
+                        <small class="text-muted">
+                            Optional. Enter the actual job posting link if available.
+                        </small>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="location" class="form-label">
+                            Location
+                        </label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="location"
+                            placeholder="e.g. Bengaluru"
+                        >
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="employmentType" class="form-label">
+                            Employment Type
+                        </label>
+                        <select class="form-select" id="employmentType">
+                            <option value="">Not specified</option>
+                            <option value="FULL_TIME">Full Time</option>
+                            <option value="PART_TIME">Part Time</option>
+                            <option value="CONTRACT">Contract</option>
+                            <option value="INTERNSHIP">Internship</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="workMode" class="form-label">
+                            Work Mode
+                        </label>
+                        <select class="form-select" id="workMode">
+                            <option value="">Not specified</option>
+                            <option value="REMOTE">Remote</option>
+                            <option value="HYBRID">Hybrid</option>
+                            <option value="ONSITE">Onsite</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="applicationStatus" class="form-label">
+                            Application Status
+                        </label>
+                        <select class="form-select" id="applicationStatus">
+                            <option value="SAVED">Saved</option>
+                            <option value="APPLIED" selected>Applied</option>
+                            <option value="ASSESSMENT">Assessment</option>
+                            <option value="INTERVIEW">Interview</option>
+                            <option value="OFFER">Offer</option>
+                            <option value="REJECTED">Rejected</option>
+                            <option value="WITHDRAWN">Withdrawn</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="appliedDate" class="form-label">
+                            Applied Date
+                        </label>
+                        <input
+                            type="date"
+                            class="form-control"
+                            id="appliedDate"
+                        >
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="salaryMin" class="form-label">
+                            Minimum Salary
+                        </label>
+                        <input
+                            type="number"
+                            class="form-control"
+                            id="salaryMin"
+                            min="0"
+                            step="any"
+                            placeholder="e.g. 500000"
+                        >
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="salaryMax" class="form-label">
+                            Maximum Salary
+                        </label>
+                        <input
+                            type="number"
+                            class="form-control"
+                            id="salaryMax"
+                            min="0"
+                            step="any"
+                            placeholder="e.g. 800000"
+                        >
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="salaryCurrency" class="form-label">
+                            Salary Currency
+                        </label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="salaryCurrency"
+                            maxlength="10"
+                            value="INR"
+                        >
+                    </div>
+
+                    <div class="col-12">
+                        <label for="jobDescription" class="form-label">
+                            Job Description
+                        </label>
+                        <textarea
+                            class="form-control"
+                            id="jobDescription"
+                            rows="3"
+                            placeholder="Add relevant job details..."
+                        ></textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="applicationNotes" class="form-label">
+                            Personal Notes
+                        </label>
+                        <textarea
+                            class="form-control"
+                            id="applicationNotes"
+                            rows="3"
+                            placeholder="Recruiter details, preparation notes, follow-up dates..."
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                        id="saveApplicationButton"
+                    >
+                        Save Application
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-outline-secondary"
+                        id="cancelApplicationButton"
+                    >
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted small mb-1">Total Applications</p>
+                    <h3 class="fw-bold mb-0" id="totalApplications">—</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted small mb-1">Interviews</p>
+                    <h3 class="fw-bold mb-0" id="interviewApplications">—</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted small mb-1">Offers</p>
+                    <h3 class="fw-bold mb-0" id="offerApplications">—</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted small mb-1">Rejected</p>
+                    <h3 class="fw-bold mb-0" id="rejectedApplications">—</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Search and filters -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row g-3">
+
+                <div class="col-lg-5">
+                    <label for="searchApplications" class="form-label">
+                        Search
+                    </label>
+                    <input
+                        type="search"
+                        class="form-control"
+                        id="searchApplications"
+                        placeholder="Search company, job title, location..."
+                    >
+                </div>
+
+                <div class="col-md-4 col-lg-3">
+                    <label for="filterStatus" class="form-label">
+                        Filter by Status
+                    </label>
+                    <select class="form-select" id="filterStatus">
+                        <option value="">All Statuses</option>
+                        <option value="SAVED">Saved</option>
+                        <option value="APPLIED">Applied</option>
+                        <option value="ASSESSMENT">Assessment</option>
+                        <option value="INTERVIEW">Interview</option>
+                        <option value="OFFER">Offer</option>
+                        <option value="REJECTED">Rejected</option>
+                        <option value="WITHDRAWN">Withdrawn</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4 col-lg-3">
+                    <label for="sortApplications" class="form-label">
+                        Sort By
+                    </label>
+                    <select class="form-select" id="sortApplications">
+                        <option value="-created_at">Newest Added</option>
+                        <option value="created_at">Oldest Added</option>
+                        <option value="-applied_date">Latest Applied</option>
+                        <option value="applied_date">Earliest Applied</option>
+                        <option value="company_name">Company A–Z</option>
+                        <option value="-company_name">Company Z–A</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4 col-lg-1 d-flex align-items-end">
+                    <button
+                        class="btn btn-outline-secondary w-100"
+                        id="resetFilters"
+                        type="button"
+                        title="Reset filters"
+                    >
+                        Reset
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Applications table -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+
+            <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
+                <h5 class="fw-bold mb-0">Your Applications</h5>
+                <span class="text-muted small" id="resultsCount">
+                    Loading...
+                </span>
+            </div>
+
+            <div id="applicationsLoading" class="text-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="text-muted mt-2 mb-0">Loading applications...</p>
+            </div>
+
+            <div
+                id="applicationsError"
+                class="alert alert-danger m-3 d-none"
+                role="alert"
+            ></div>
+
+            <div class="table-responsive d-none" id="applicationsTableWrapper">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-3">Company</th>
+                            <th>Job Title</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Applied Date</th>
+                            <th class="text-end pe-3">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="applicationsTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div
+                id="emptyApplications"
+                class="text-center py-5 d-none"
+            >
+                <h5 class="fw-bold">No applications found</h5>
+                <p class="text-muted mb-3">
+                    Add your first job application or change your filters.
+                </p>
+                <button
+                    class="btn btn-primary"
+                    type="button"
+                    id="emptyStateAddButton"
+                >
+                    Add Your First Application
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Pagination -->
+        <div
+            class="card-footer bg-white d-flex flex-wrap justify-content-between align-items-center gap-2"
+            id="paginationArea"
+        >
+            <span class="text-muted small" id="paginationInfo">
+                Page 1
+            </span>
+
+            <div class="d-flex gap-2">
+                <button
+                    class="btn btn-outline-primary btn-sm"
+                    id="previousPage"
+                    type="button"
+                    disabled
+                >
+                    Previous
+                </button>
+
+                <button
+                    class="btn btn-outline-primary btn-sm"
+                    id="nextPage"
+                    type="button"
+                    disabled
+                >
+                    Next
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'frontend/js/applications.js' %}"></script>
+{% endblock %}
+

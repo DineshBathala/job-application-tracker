@@ -5,7 +5,11 @@ from .models import JobApplication
 
 
 class JobApplicationSerializer(serializers.ModelSerializer):
-
+    job_url = serializers.URLField(
+        required=False,
+        allow_blank=True,
+        allow_null=True
+    )
     class Meta:
         model = JobApplication
         fields = "__all__"

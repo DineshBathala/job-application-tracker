@@ -131,3 +131,44 @@ class FrontendAuthenticationTests(TestCase):
         response = self.client.get(reverse("logout"))
 
         self.assertEqual(response.status_code, 405)
+
+class ApplicationsPageTests(TestCase):
+
+    def setUp(self):
+        self.user = User.objects.create_user(
+            username="applications_user",
+            password="TestPassword123!"
+        )
+
+    def test_anonymous_user_is_redirected_from_applications_page(self):
+        response = self.client.get("/applications/")
+
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("/login/", response.url)
+
+    def test_authenticated_user_can_open_applications_page(self):
+        self.client.login(
+            username="applications_user",
+            password="TestPassword123!"
+        )
+
+        response = self.client.get("/applications/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(
+            response,
+            "frontend/applications.html"
+        )
+
+    def test_applications_page_contains_application_form(self):
+        self.client.login(
+            username="applications_user",
+            password="TestPassword123!"
+        )
+
+        response = self.client.get("/applications/")
+
+        self.assertContains(response, "Add New Application")
+        self.assertContains(response, "Company Name")
+        self.assertContains(response, "Job Title")
+        self.assertContains(response, "Application Status")
